@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="494" height="279.5" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Two triangles share the diagonal vertices of a rectangle</title>
+  <desc id="desc">A rectangle split along its diagonal from bottom left to top right. Each of its four corners is marked as one vertex. The two diagonal vertices are shared by both triangles.</desc>
+  <rect width="760" height="430" rx="20" fill="#f7f8fc"/>
+  <text x="380" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#20243a">Two triangles make a rectangle</text>
+  <polygon points="190,325 570,325 570,105" fill="#d8e8ff" stroke="#53627a" stroke-width="4"/>
+  <polygon points="570,105 190,105 190,325" fill="#ffe5bf" stroke="#53627a" stroke-width="4"/>
+  <line x1="190" y1="325" x2="570" y2="105" stroke="#c34d30" stroke-width="6" stroke-dasharray="12 9"/>
+  <g fill="#fff" stroke="#283653" stroke-width="4">
+    <circle cx="190" cy="325" r="12"/><circle cx="570" cy="325" r="12"/><circle cx="570" cy="105" r="12"/><circle cx="190" cy="105" r="12"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="#20243a">
+    <text x="150" y="357">A</text><text x="585" y="357">B</text><text x="585" y="98">C</text><text x="150" y="98">D</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="16" fill="#39445b">
+    <text x="380" y="287" text-anchor="middle">Triangle 1: A, B, C</text>
+    <text x="380" y="155" text-anchor="middle">Triangle 2: C, D, A</text>
+    <text x="380" y="392" text-anchor="middle" font-size="17" font-weight="600">The diagonal endpoints A and C belong to both triangles.</text>
+  </g>
+  <rect x="424" y="204" width="175" height="34" rx="17" fill="#fff1ed" stroke="#c34d30"/>
+  <text x="511" y="227" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#a93b24">shared edge A—C</text>
+</svg>

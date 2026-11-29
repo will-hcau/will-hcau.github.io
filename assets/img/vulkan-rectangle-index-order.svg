@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="585" height="305.5" viewBox="0 0 900 470" role="img" aria-labelledby="title desc">
+  <title id="title">Index order for drawing a rectangle from four vertices</title>
+  <desc id="desc">Four numbered vertices form a rectangle. Arrows show the index sequence 0, 1, 2, 2, 3, 0, which makes triangle 0 1 2 and triangle 2 3 0. Vertices 0 and 2 are reused.</desc>
+  <rect width="900" height="470" rx="20" fill="#f7f8fc"/>
+  <text x="450" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#20243a">Six indices refer to four stored vertices</text>
+  <polygon points="165,335 475,335 475,125" fill="#d8e8ff" stroke="#53627a" stroke-width="4"/>
+  <polygon points="475,125 165,125 165,335" fill="#ffe5bf" stroke="#53627a" stroke-width="4"/>
+  <line x1="165" y1="335" x2="475" y2="125" stroke="#a3432c" stroke-width="5" stroke-dasharray="11 8"/>
+  <g fill="#fff" stroke="#283653" stroke-width="4">
+    <circle cx="165" cy="335" r="18"/><circle cx="475" cy="335" r="18"/><circle cx="475" cy="125" r="18"/><circle cx="165" cy="125" r="18"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="16" font-weight="800" text-anchor="middle" fill="#20243a">
+    <text x="165" y="341">0</text><text x="475" y="341">1</text><text x="475" y="131">2</text><text x="165" y="131">3</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#39445b">
+    <text x="318" y="308" text-anchor="middle">Triangle 1: 0, 1, 2</text>
+    <text x="315" y="165" text-anchor="middle">Triangle 2: 2, 3, 0</text>
+  </g>
+  <line x1="550" y1="123" x2="550" y2="327" stroke="#c5cad5" stroke-width="2"/>
+  <text x="710" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#20243a">Index buffer order</text>
+  <rect x="610" y="138" width="200" height="52" rx="12" fill="#e8efff"/>
+  <text x="710" y="172" text-anchor="middle" font-family="ui-monospace, monospace" font-size="25" font-weight="700" fill="#25395f">0, 1, 2</text>
+  <rect x="610" y="210" width="200" height="52" rx="12" fill="#fff0dc"/>
+  <text x="710" y="244" text-anchor="middle" font-family="ui-monospace, monospace" font-size="25" font-weight="700" fill="#704b1e">2, 3, 0</text>
+  <text x="710" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#39445b">Combined:</text>
+  <text x="710" y="329" text-anchor="middle" font-family="ui-monospace, monospace" font-size="22" font-weight="700" fill="#20243a">{0, 1, 2,</text>
+  <text x="710" y="358" text-anchor="middle" font-family="ui-monospace, monospace" font-size="22" font-weight="700" fill="#20243a"> 2, 3, 0}</text>
+  <text x="450" y="420" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#39445b">Vertices 0 and 2 are referenced again; their position and color data are stored once.</text>
+</svg>
