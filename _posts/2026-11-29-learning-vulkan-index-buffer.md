@@ -1,5 +1,5 @@
 ---
-title: "Episode 16: Index Buffers — Reusing Vertices"
+title: "Episode 21: Index Buffers — Reusing Vertices"
 image:
   path: /assets/img/vulkan-index-buffer-result.png
 date: 2026-11-29 13:00:00 +0900
