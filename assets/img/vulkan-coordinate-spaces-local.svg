@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" role="img" aria-labelledby="title">
+<title id="title">The gold corner is one unit along each local in-plane axis</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#dce9fa"/></marker></defs>
+<rect width="720" height="310" rx="16" fill="#152238"/>
+<g font-family="system-ui,sans-serif" font-size="16">
+<polygon points="249.77,215.44 350.23,195.6 350.23,86.56 249.77,106.4" fill="#294663" stroke="#8aa9cc" stroke-width="1.5"/>
+<polyline points="300,151 380.36,135.13" fill="none" stroke="#ff9c9c" stroke-width="2.3" marker-end="url(#a)"/>
+<text x="388.3648" y="138.1312" fill="#ff9c9c">X</text>
+<polyline points="300,151 300,63.77" fill="none" stroke="#93e4bf" stroke-width="2.3" marker-end="url(#a)"/>
+<text x="306" y="60.768" fill="#93e4bf">Y</text>
+<polyline points="300,151 253.6,123.53" fill="none" stroke="#9abaff" stroke-width="2.3" marker-end="url(#a)"/>
+<text x="237.6" y="117.5312" fill="#9abaff">Z</text>
+<circle cx="300.00" cy="151.00" r="4" fill="#eaf3ff" stroke="#152238" stroke-width="2"/>
+<polyline points="350.23,141.08 350.23,86.56" fill="none" stroke="#ffce71" stroke-width="1.4" stroke-dasharray="5 5"/>
+<polyline points="300,96.48 350.23,86.56" fill="none" stroke="#ffce71" stroke-width="1.4" stroke-dasharray="5 5"/>
+<circle cx="350.23" cy="86.56" r="6" fill="#ffce71" stroke="#152238" stroke-width="2"/>
+<text x="373" y="84" fill="#eaf3ff">(1, 1, 0)</text>
+<text x="241" y="262" fill="#eaf3ff">Square’s own origin</text>
+</g></svg>

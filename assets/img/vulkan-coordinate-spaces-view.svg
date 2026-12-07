@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" role="img" aria-labelledby="title">
+<title id="title">Camera axes and square with a four-unit separation</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#dce9fa"/></marker></defs>
+<rect width="720" height="310" rx="16" fill="#152238"/>
+<g font-family="system-ui,sans-serif" font-size="16">
+<polygon points="310.77,249.11 411.23,229.27 411.23,120.23 310.77,140.07" fill="#294663" stroke="#8aa9cc" stroke-width="1.5"/>
+<polyline points="245,116 312.81,102.61" fill="none" stroke="#ff9c9c" stroke-width="2.3" marker-end="url(#a)"/>
+<text x="320.8078" y="105.6107" fill="#ff9c9c">X</text>
+<polyline points="245,116 245,42.4" fill="none" stroke="#93e4bf" stroke-width="2.3" marker-end="url(#a)"/>
+<text x="251" y="39.39800000000001" fill="#93e4bf">Y</text>
+<polyline points="245,116 205.85,92.82" fill="none" stroke="#9abaff" stroke-width="2.3" marker-end="url(#a)"/>
+<text x="189.85" y="86.8232" fill="#9abaff">Z</text>
+<circle cx="245.00" cy="116.00" r="4" fill="#eaf3ff" stroke="#152238" stroke-width="2"/>
+<polyline points="245,116 361,184.67" fill="none" stroke="#93e4bf" stroke-width="2.3" stroke-dasharray="5 5" marker-end="url(#a)"/>
+<polyline points="361,184.67 411.23,174.75" fill="none" stroke="#ffce71" stroke-width="1.4" stroke-dasharray="5 5"/>
+<polyline points="411.23,174.75 411.23,120.23" fill="none" stroke="#ffce71" stroke-width="1.4" stroke-dasharray="5 5"/>
+<circle cx="411.23" cy="120.23" r="6" fill="#ffce71" stroke="#152238" stroke-width="2"/>
+<text x="126" y="126" fill="#eaf3ff">Camera origin</text>
+<text x="241" y="214" fill="#eaf3ff">4 units along −Z</text>
+<text x="432" y="126" fill="#eaf3ff">(1, 1, −4)</text>
+<text x="356" y="263" fill="#eaf3ff">Square seen from the camera</text>
+</g></svg>

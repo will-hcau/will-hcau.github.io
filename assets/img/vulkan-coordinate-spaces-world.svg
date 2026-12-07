@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" role="img" aria-labelledby="title desc">
+<title id="title">Two objects placed on the same world grid</title>
+<desc id="desc">The upright square crosses the translucent floor at x equals 3. The dashed gold translation arrow ends at its center. The box centered at x equals 5 shows its front, right, and top faces.</desc>
+<defs><marker id="move" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#ffce71"/></marker><marker id="axis-x" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#ff9c9c"/></marker><marker id="axis-y" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#93e4bf"/></marker><marker id="axis-z" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#9abaff"/></marker></defs>
+<rect width="720" height="310" rx="16" fill="#152238"/>
+<g font-family="system-ui,sans-serif" font-size="16" stroke-linejoin="round">
+<polygon points="257.38,214.48 364.77,235.69 364.77,177.41 257.38,156.2" fill="#243d59" stroke="#719bc7" stroke-width="1.7"/>
+<polygon points="380.35,217.72 428.67,227.27 428.67,201.04 380.35,191.5" fill="#2b475e" stroke="#7b9eba" stroke-width="1.7"/>
+<polygon points="456.57,210.75 428.67,227.27 428.67,201.04 456.57,184.52" fill="#21394d" stroke="#7b9eba" stroke-width="1.7"/>
+<g opacity=".62"><polygon points="161.6,100.58 518.65,171.08 417.9,230.73 60.85,160.22" fill="#223950" stroke="#627e9c" stroke-width="1.7"/>
+<polyline points="196.5,107.47 95.75,167.12" fill="none" stroke="#46637f" stroke-width="1.6" /><polyline points="250.19,118.07 149.44,177.72" fill="none" stroke="#46637f" stroke-width="1.6" /><polyline points="303.88,128.68 203.13,188.32" fill="none" stroke="#46637f" stroke-width="1.6" /><polyline points="357.58,139.28 256.83,198.92" fill="none" stroke="#46637f" stroke-width="1.6" /><polyline points="411.27,149.88 310.52,209.52" fill="none" stroke="#46637f" stroke-width="1.6" /><polyline points="464.96,160.48 364.21,220.13" fill="none" stroke="#46637f" stroke-width="1.6" /><polyline points="518.65,171.08 417.9,230.73" fill="none" stroke="#46637f" stroke-width="1.6" />
+<polyline points="146.1,109.76 503.15,180.26" fill="none" stroke="#46637f" stroke-width="1.6" /><polyline points="115.1,128.11 472.15,198.61" fill="none" stroke="#46637f" stroke-width="1.6" /><polyline points="84.1,146.46 441.15,216.96" fill="none" stroke="#46637f" stroke-width="1.6" /></g>
+<polygon points="257.38,156.2 364.77,177.41 364.77,119.13 257.38,97.92" fill="#31577e" stroke="#b1d4fa" stroke-width="1.7"/>
+<polyline points="257.38,156.2 364.77,177.41" fill="none" stroke="#b1d4fa" stroke-width="1.6" />
+<polygon points="380.35,191.5 428.67,201.04 428.67,174.81 380.35,165.27" fill="#456b8b" stroke="#a2bfdc" stroke-width="1.7"/>
+<polygon points="456.57,184.52 428.67,201.04 428.67,174.81 456.57,158.3" fill="#31516c" stroke="#a2bfdc" stroke-width="1.7"/>
+<polygon points="408.25,148.75 456.57,158.3 428.67,174.81 380.35,165.27" fill="#617f9e" stroke="#a2bfdc" stroke-width="1.7"/>
+<line x1="150" y1="135" x2="204" y2="145.6" stroke="#ff9c9c" stroke-width="2" marker-end="url(#axis-x)"/><line x1="150" y1="135" x2="150" y2="77" stroke="#93e4bf" stroke-width="2" marker-end="url(#axis-y)"/><line x1="150" y1="135" x2="119" y2="153.4" stroke="#9abaff" stroke-width="2" marker-end="url(#axis-z)"/><text x="210" y="164" fill="#ff9c9c">X</text><text x="157" y="75" fill="#93e4bf">Y</text><text x="101" y="157" fill="#9abaff">Z</text>
+<polyline points="150,135 311.08,166.81" fill="none" stroke="#ffce71" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#move)"/>
+<circle cx="150" cy="135" r="4" fill="#edf4ff" stroke="#152238" stroke-width="2"/>
+<circle cx="311.076" cy="166.806" r="4" fill="none" stroke="#ffce71" stroke-width="1.4"/>
+<circle cx="364.76800000000003" cy="119.12800000000001" r="6" fill="#ffce71" stroke="#152238" stroke-width="2"/>
+<polyline points="375,78 364.77,119.13" fill="none" stroke="#9cb4d2" stroke-width="1.25"/><text x="381" y="77" fill="#edf4ff">Corner (4, 1, 0)</text>
+<polyline points="277,219 311.08,166.81" fill="none" stroke="#9cb4d2" stroke-width="1.25"/><text x="217" y="241" fill="#edf4ff">Square center (3, 0, 0)</text>
+<polyline points="112,197 150,135" fill="none" stroke="#9cb4d2" stroke-width="1.25"/><text x="52" y="218" fill="#edf4ff">World origin</text>
+<polyline points="492,157 418.46,161.78" fill="none" stroke="#9cb4d2" stroke-width="1.25"/><text x="498" y="157" fill="#edf4ff">Box centered at X = 5</text>
+<text x="166" y="126" fill="#ffce71">Move 3 units along X</text>
+<text x="435" y="270" fill="#b2c5db">Floor grid: Y = 0</text>
+</g></svg>

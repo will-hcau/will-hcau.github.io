@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" role="img" aria-labelledby="title desc">
+<title id="title">The viewport is a window inside the render target</title>
+<desc id="desc">A large rectangle represents the full render target. A smaller, offset rectangle inside it is the viewport, where the projected square and its gold corner are drawn.</desc>
+<rect width="720" height="310" rx="16" fill="#152238"/>
+<g font-family="system-ui,sans-serif">
+  <text x="46" y="40" font-size="18" font-weight="600" fill="#edf4ff">Render target</text>
+  <rect x="46" y="55" width="628" height="216" rx="10" fill="#1a2c43" stroke="#627e9e" stroke-width="1.5"/>
+  <rect x="117" y="90" width="302" height="155" rx="3" fill="#294965" stroke="#9dddc5" stroke-width="2"/>
+  <rect x="229" y="132" width="72" height="72" fill="#3a628a" stroke="#a5c7ed" stroke-width="1.8"/>
+  <circle cx="301" cy="132" r="5.5" fill="#ffce71" stroke="#152238" stroke-width="1.8"/>
+  <path d="M422 125H461" fill="none" stroke="#9dddc5" stroke-width="1.5"/>
+  <text x="474" y="131" font-size="17" font-weight="600" fill="#b3eed9">Viewport</text>
+  <text x="474" y="154" font-size="14" fill="#c1d2e7">The window where</text>
+  <text x="474" y="175" font-size="14" fill="#c1d2e7">the scene is drawn</text>
+</g>
+</svg>
