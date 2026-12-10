@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 840 360" role="img" aria-labelledby="title desc">
+<title id="title">The camera orbits a stationary rectangle</title>
+<desc id="desc">The camera follows a horizontal circular path above the rectangle. A line from the camera points back to the fixed target at the world origin.</desc>
+<defs>
+  <marker id="turn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#90d8c0"/></marker>
+  <marker id="aim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffce71"/></marker>
+</defs>
+<rect width="840" height="360" rx="18" fill="#152238"/>
+<g font-family="system-ui,sans-serif" fill="#f0f5ff">
+  <path d="M90 248L420 177L750 248L420 319Z" fill="#203751" stroke="#5e7b9e"/>
+  <path d="M173 230L503 301M255 213L585 284M338 195L668 266M173 266L503 195M255 284L585 213M338 301L668 230" fill="none" stroke="#3c5977"/>
+  <ellipse cx="420" cy="122" rx="226" ry="68" fill="none" stroke="#90d8c0" stroke-width="2" stroke-dasharray="7 6"/>
+  <path d="M211 96Q252 69 328 60" fill="none" stroke="#90d8c0" stroke-width="2.5" marker-end="url(#turn)"/>
+  <path d="M420 123V246M593 166V291" fill="none" stroke="#7190b2" stroke-dasharray="5 5"/>
+  <path d="M420 122L593 166" fill="none" stroke="#90d8c0" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <text x="515" y="130" fill="#aee8d6" font-size="16">radius</text>
+  <path d="M368 247L408 225L475 245L433 270Z" fill="#4779a7" stroke="#a8d9f7" stroke-width="2"/>
+  <circle cx="420" cy="248" r="4.8" fill="#ffce71"/>
+  <path d="M587 169L429 244" fill="none" stroke="#ffce71" stroke-width="2" marker-end="url(#aim)"/>
+  <circle cx="593" cy="166" r="7" fill="#edf5ff" stroke="#152238" stroke-width="2"/>
+  <path d="M597 157L628 137H660" fill="none" stroke="#a5bbd6" stroke-width="1.5"/>
+  <text x="666" y="143" font-size="18">Camera</text>
+  <text x="603" y="256" fill="#bcd0e7" font-size="16">Fixed height</text>
+  <text x="184" y="45" font-size="19" fill="#aee8d6">Circular path at a fixed height</text>
+  <text x="445" y="201" font-size="16" fill="#ffce71">Looks at the origin</text>
+  <text x="330" y="344" font-size="17">The rectangle stays still</text>
+</g>
+</svg>

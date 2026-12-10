@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="390" viewBox="0 0 840 390" role="img" aria-labelledby="title desc">
+<title id="title">One pool and one layout, two frame-slot sets and two uniform buffers</title>
+<desc id="desc">The pool supplies two sets and two uniform-buffer descriptors. A shared layout defines binding zero in both sets. The descriptor in each set points to its own uniform buffer.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9ab2d0"/></marker></defs>
+<rect width="840" height="390" rx="18" fill="#152238"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#f0f5ff">
+  <g fill="#213852" stroke="#7895ba">
+    <rect x="42" y="28" width="340" height="68" rx="9"/>
+    <rect x="458" y="28" width="340" height="68" rx="9"/>
+  </g>
+  <text x="212" y="56" font-size="21" font-weight="600">Descriptor pool</text>
+  <text x="212" y="80" font-size="16" fill="#c4d5ea">Room for 2 sets and 2 descriptors</text>
+  <text x="628" y="56" font-size="21" font-weight="600">Descriptor set layout</text>
+  <text x="628" y="80" font-size="16" fill="#c4d5ea">Binding 0: one uniform buffer</text>
+  <g fill="none" stroke="#9ab2d0" stroke-width="1.7" marker-end="url(#arrow)">
+    <path d="M212 97V130H299"/>
+    <path d="M628 97V130H541"/>
+    <path d="M420 153V174H212V195"/>
+    <path d="M420 153V174H628V195"/>
+    <path d="M212 275V308"/>
+    <path d="M628 275V308"/>
+  </g>
+  <rect x="302" y="109" width="236" height="43" rx="7" fill="#314866" stroke="#8eaad0"/>
+  <text x="420" y="137" font-size="17">Allocate two sets</text>
+  <g fill="#274a63" stroke="#8fb9db">
+    <rect x="42" y="197" width="340" height="77" rx="9"/>
+    <rect x="458" y="197" width="340" height="77" rx="9"/>
+  </g>
+  <text x="212" y="226" font-size="21" font-weight="600">Frame slot 0’s set</text>
+  <text x="628" y="226" font-size="21" font-weight="600">Frame slot 1’s set</text>
+  <text x="212" y="253" font-size="16" fill="#c9e0f5">Binding 0 points to buffer 0</text>
+  <text x="628" y="253" font-size="16" fill="#c9e0f5">Binding 0 points to buffer 1</text>
+  <g fill="#29483d" stroke="#81c4a7">
+    <rect x="42" y="310" width="340" height="58" rx="9"/>
+    <rect x="458" y="310" width="340" height="58" rx="9"/>
+  </g>
+  <text x="212" y="336" font-size="20" font-weight="600">Uniform buffer 0</text>
+  <text x="628" y="336" font-size="20" font-weight="600">Uniform buffer 1</text>
+  <text x="212" y="357" font-size="15" fill="#c6e7d9">Model · View · Projection</text>
+  <text x="628" y="357" font-size="15" fill="#c6e7d9">Model · View · Projection</text>
+</g>
+</svg>
