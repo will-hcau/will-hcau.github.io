@@ -26,7 +26,7 @@ I use the open-source `stb_image` library. You can get the single header from th
 
 This includes the function definitions in this translation unit. Define the macro in only one source file in the program.
 
-The `Image` constructor starts by loading the file.
+The `TextureImage` constructor starts by loading the file.
 
 ~~~cpp
 int width = 0, height = 0, sourceChannels = 0;
@@ -188,7 +188,7 @@ The pool belongs to the queue family specified by `queueFamilyIndex`. `eTransien
 ### What does the copy command take?
 
 ~~~cpp
-void Image::copyFrom(const vk::raii::CommandBuffer& cmd, const vk::raii::Buffer& buffer,
+void TextureImage::copyFrom(const vk::raii::CommandBuffer& cmd, const vk::raii::Buffer& buffer,
                      uint32_t width, uint32_t height) const
 {
     const vk::BufferImageCopy region{
