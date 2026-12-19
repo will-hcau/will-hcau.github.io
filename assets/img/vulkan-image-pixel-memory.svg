@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
+<title id="title">RGBA pixels in CPU memory</title>
+<desc id="desc">A three-column, two-row image is stored as six consecutive groups of four bytes, row by row.</desc>
+<rect width="840" height="340" rx="18" fill="#152238"/>
+<g font-family="system-ui,sans-serif" fill="#f0f5ff">
+<text x="32" y="36" font-size="21" font-weight="600">Image 3 × 2</text>
+<text x="270" y="36" font-size="21" font-weight="600">Decoded pixel data</text>
+<g stroke="#152238" stroke-width="3">
+<rect x="32" y="56" width="60" height="60" fill="#e85c61"/><rect x="92" y="56" width="60" height="60" fill="#61c794"/><rect x="152" y="56" width="60" height="60" fill="#6195e8"/>
+<rect x="32" y="116" width="60" height="60" fill="#eac461"/><rect x="92" y="116" width="60" height="60" fill="#bc79de"/><rect x="152" y="116" width="60" height="60" fill="#65d2d8"/>
+</g>
+<g font-size="17" text-anchor="middle" fill="#142239" font-weight="600">
+<text x="62" y="92">P0</text><text x="122" y="92">P1</text><text x="182" y="92">P2</text>
+<text x="62" y="152">P3</text><text x="122" y="152">P4</text><text x="182" y="152">P5</text>
+</g>
+<path d="M220 116H255" stroke="#9ab2d0" stroke-width="2"/><path d="M255 116l-9 -5v10z" fill="#9ab2d0"/>
+<g fill="#29445e" stroke="#7895ba">
+<rect x="270" y="56" width="86" height="65" rx="5"/><rect x="360" y="56" width="86" height="65" rx="5"/><rect x="450" y="56" width="86" height="65" rx="5"/>
+<rect x="540" y="56" width="86" height="65" rx="5"/><rect x="630" y="56" width="86" height="65" rx="5"/><rect x="720" y="56" width="86" height="65" rx="5"/>
+</g>
+<g text-anchor="middle" font-size="16">
+<text x="313" y="80">P0</text><text x="403" y="80">P1</text><text x="493" y="80">P2</text><text x="583" y="80">P3</text><text x="673" y="80">P4</text><text x="763" y="80">P5</text>
+<text x="313" y="105">0–3</text><text x="403" y="105">4–7</text><text x="493" y="105">8–11</text><text x="583" y="105">12–15</text><text x="673" y="105">16–19</text><text x="763" y="105">20–23</text>
+</g>
+<path d="M270 137v10h266v-10 M540 137v10h266v-10" fill="none" stroke="#9ab2d0"/>
+<g font-size="16" text-anchor="middle" fill="#c4d5ea"><text x="403" y="170">Row 0</text><text x="673" y="170">Row 1</text></g>
+<text x="32" y="225" font-size="19" font-weight="600">Each RGBA pixel</text>
+<g font-size="18" text-anchor="middle" fill="#152238" font-weight="600">
+<rect x="270" y="202" width="130" height="52" rx="5" fill="#e85c61"/><text x="335" y="235">R</text>
+<rect x="405" y="202" width="130" height="52" rx="5" fill="#61c794"/><text x="470" y="235">G</text>
+<rect x="540" y="202" width="130" height="52" rx="5" fill="#6195e8"/><text x="605" y="235">B</text>
+<rect x="675" y="202" width="130" height="52" rx="5" fill="#b6c5d8"/><text x="740" y="235">A</text>
+</g>
+<text x="270" y="283" font-size="16" fill="#c4d5ea">1 byte per channel · 4 bytes per pixel · 24 bytes total</text>
+<text x="32" y="315" font-size="15" fill="#c4d5ea">Numbers in the top row are byte offsets.</text>
+</g>
+</svg>
