@@ -13,11 +13,11 @@ We'll follow the Vulkan tutorial's [Images chapter](https://docs.vulkan.org/tuto
 1. Decode the file into pixels and copy them into a staging buffer.
 2. Copy those pixels into a Vulkan image and prepare it for fragment-shader reads.
 
-The sample stops at the upload. Its shader still returns vertex colors. To display the texture, we'll also need an image view, a sampler, a descriptor and texture coordinates.
+Sample 21 stops at the upload. Its vertices still contain only **position and RGB color**, and its shader still displays those colors. There's no texture descriptor or UV yet.
 
 ## 1. Load the pixels
 
-I use the open-source `stb_image` library. You can get the single header from the [official stb_image.h repository](https://github.com/nothings/stb/blob/master/stb_image.h) or [download the raw header](https://raw.githubusercontent.com/nothings/stb/master/stb_image.h). Place it in your project's include path. In `src/image.cpp`, the implementation macro goes before the header.
+I use the open-source `stb_image` library. You can get the single header from the [official stb_image.h repository](https://github.com/nothings/stb/blob/master/stb_image.h) or [download the raw header](https://raw.githubusercontent.com/nothings/stb/master/stb_image.h). Place it in your project's include path. In `src/textureImage.cpp`, the implementation macro goes before the header.
 
 ~~~cpp
 #define STB_IMAGE_IMPLEMENTATION
@@ -282,4 +282,4 @@ The sequence is **prepare for transfer → copy → prepare for shader read**. T
 
 Once the queue finishes, the device-local image contains the decoded pixels and is in the shader-read-only layout. We can release the staging buffer.
 
-To put the picture on the rectangle, we still need to create an image view and sampler, write a descriptor that references them, and pass texture coordinates to the fragment shader. The current sample continues to return interpolated vertex colors. The upload gives us the image those next steps will use.
+The image is ready to be sampled, but sample 21 doesn't sample it. In [Episode 25]({% post_url 2026-12-21-learning-vulkan-image-samplers %}), we'll create an image view and sampler, give the fragment shader a descriptor that references them, and add texture coordinates without removing the vertex colors.

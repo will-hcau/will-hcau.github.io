@@ -1,19 +1,19 @@
 ---
-title: "Episode 23: Uniform Buffers and Descriptors — Move the Camera, Not the Vertices"
+title: "Episode 23: Uniform Buffers and Descriptors — Rotate the Model, Not the Camera"
 date: 2026-12-10 00:00:00 +0900
 categories: [Vulkan]
 tags: [vulkan, uniform-buffers, descriptors, shaders, c++]
-description: "Give the vertex shader new camera matrices each frame, and see how the descriptor pool, layout, and sets connect those matrices to the draw."
+description: "Rotate a rectangle by updating its model matrix in a uniform buffer, and see how descriptors connect the buffer to the vertex shader."
 image:
-  path: /assets/img/vulkan-uniform-buffer-orbit.gif
-  alt: A colored rectangle appears to rotate as the camera orbits it.
+  path: /assets/img/vulkan-uniform-buffer-model-rotation.gif
+  alt: A colored rectangle rotates counterclockwise while the camera stays fixed.
 ---
 
-In [Episode 22]({% post_url 2026-12-07-learning-vulkan-coordinate-spaces %}), we followed a corner through model, world, view, and clip space. Now let's put that math to work. A shape that never changes on screen gets boring. I want to move the camera around the indexed rectangle and see it from different angles without rebuilding its vertex or index buffer.
+In [Episode 22]({% post_url 2026-12-07-learning-vulkan-coordinate-spaces %}), we followed a corner through model, world, view, and clip space. Now let's put that math to work. Let's spin the indexed rectangle without rebuilding its vertex or index buffer.
 
-The geometry can stay put. What changes each frame is the **view matrix**. But how does the vertex shader get the new matrix? That's the job of the **uniform buffer** and the **descriptor** that points to it.
+The vertex positions stored in the buffer stay the same. What changes each frame is the **model matrix**, which rotates the rectangle around the Z axis. But how does the vertex shader get the new matrix? That's the job of the **uniform buffer** and the **descriptor** that points to it.
 
-This episode follows the Vulkan tutorial's [descriptor layout and buffer](https://docs.vulkan.org/tutorial/latest/05_Uniform_buffers/00_Descriptor_set_layout_and_buffer.html) and [descriptor pool and sets](https://docs.vulkan.org/tutorial/latest/05_Uniform_buffers/01_Descriptor_pool_and_sets.html) chapters. The code builds on `19_index_buffer` in [sample 20, `20_descriptor_and_uniform_buffer`](https://github.com/will-hcau/The_Journey_of_Learning_Vulkan/tree/main/src/basic/20_descriptor_and_uniform_buffer). The tutorial spins the model; in this sample we'll keep the model still and orbit the camera.
+This episode follows the Vulkan tutorial's [descriptor layout and buffer](https://docs.vulkan.org/tutorial/latest/05_Uniform_buffers/00_Descriptor_set_layout_and_buffer.html) and [descriptor pool and sets](https://docs.vulkan.org/tutorial/latest/05_Uniform_buffers/01_Descriptor_pool_and_sets.html) chapters. The code builds on `19_index_buffer` in [sample 20, `20_descriptor_and_uniform_buffer`](https://github.com/will-hcau/The_Journey_of_Learning_Vulkan/tree/main/src/basic/20_descriptor_and_uniform_buffer). Like the tutorial, this sample spins the model while keeping the camera fixed.
 
 ## The four pieces at a glance
 
@@ -181,27 +181,23 @@ commandBuffer.bindDescriptorSets(
 
 `eGraphics` selects the graphics pipeline's bindings. The pipeline layout describes the interface, the `0` says where to place the set, and `descriptorSet` is the actual set handle for this frame. The final argument is empty because we aren't using dynamic offsets. **Both frame slots bind at shader set `0`**. The slot index chooses the set object; it doesn't change the shader's address.
 
-## Move the camera around the rectangle
+## Rotate the rectangle around Z
 
-![The camera follows a circular path at a constant height and keeps looking at a stationary rectangle at the origin.]({{ '/assets/img/vulkan-uniform-buffer-camera-orbit.svg' | relative_url }}){: width="840" height="360" .w-100 }
-
-The rectangle lies in the XY plane. We keep the camera at a fixed height along Z and use cosine and sine to move its X and Y around a circle. The angle increases with elapsed time, so the speed doesn't depend on the frame rate. At 90° per second, one orbit takes four seconds.
+The rectangle lies in the **XY plane**, centered at the origin. In `TriangleExample::updateUniformBuffer()`, we multiply elapsed time by **90° per second** to get the rotation angle. That makes one turn take four seconds, regardless of the frame rate.
 
 ~~~cpp
-const float angle = glm::radians(45.0F) + seconds * glm::radians(90.0F);
-constexpr float radius = 2.8F;
-constexpr float height = 2.0F;
-const glm::vec3 eye(radius * std::cos(angle), radius * std::sin(angle), height);
-
 const UniformBufferObject ubo{
-    .model = glm::mat4(1.0F),
-    .view = glm::lookAtRH(eye, glm::vec3(0.0F), glm::vec3(0.0F, 0.0F, 1.0F)),
+    .model = glm::rotate(glm::mat4(1.0F), seconds * glm::radians(90.0F), glm::vec3(0.0F, 0.0F, 1.0F)),
+    .view = glm::lookAtRH(glm::vec3(2.0F, 2.0F, 2.0F), glm::vec3(0.0F), glm::vec3(0.0F, 0.0F, 1.0F)),
     .proj = glm::perspectiveRH_ZO(glm::radians(45.0F), aspectRatio, 0.1F, 10.0F)};
-
 _uniformBuffers[frameIndex]->update(&ubo);
 ~~~
 
-The **model matrix is the identity**, so the rectangle doesn't move. `lookAtRH` takes the new eye position, the origin as the target, and +Z as the up hint. That makes the camera look inward as it moves. The projection uses the current swapchain aspect ratio and Vulkan's zero-to-one depth convention. We write these matrices only after the fence for this frame slot has signaled.
+- **Model:** `glm::rotate` starts with the identity matrix and applies a positive rotation around **+Z**. From the camera's side of the panel, that looks counterclockwise.
+- **View:** `lookAtRH` keeps the camera at `(2, 2, 2)`, looking at the origin, with +Z as the up direction. None of these values change during the animation.
+- **Projection:** A 45° perspective uses the current swapchain aspect ratio, near and far planes at `0.1` and `10`, and Vulkan's zero-to-one depth convention.
+
+All three matrices are written together to the current frame slot's uniform buffer, after its fence has signaled. The **model matrix** is the only one that depends on elapsed time.
 
 ### What the vertex shader does
 
@@ -231,10 +227,10 @@ In Slang, `vk::binding` takes **binding number, then set index**. Both are zero 
 
 The C++ and Slang structs must agree on the **byte layout**, not just the field names. The sample uses `alignas(16)` on the C++ matrices and declares the shader matrices as `column_major`. `sizeof(UniformBufferObject)` tells the app how many bytes to allocate and copy; it doesn't verify that the shader reads those bytes the same way. A member's offset is measured **inside** the uniform block, while the descriptor's offset tells the shader where the **whole block** starts in the buffer.
 
-## Result: A rectangle that appears to rotate
+## Result: A rotating rectangle
 
-![Recording of sample 20: a colored rectangle appears to rotate as the camera orbits it]({{ '/assets/img/vulkan-uniform-buffer-orbit.gif' | relative_url }}){: width="600" height="450" .w-100 }
+![Recording of sample 20: a colored rectangle rotates counterclockwise while the camera stays fixed.]({{ '/assets/img/vulkan-uniform-buffer-model-rotation.gif' | relative_url }}){: width="960" height="720" .w-100 }
 
-Captured from sample 20 running in WSL. The loop shows one four-second camera orbit.
+Captured from sample 20 running in WSLg. The loop shows one four-second turn. Pick a colored corner and follow it around the center to see the direction of rotation.
 
-The same vertices and indices are used for every draw. What changes is the camera's view matrix, not the rectangle's geometry. **Update the uniform buffer to change the data. Bind a different descriptor set to choose a different buffer.** Keeping those two jobs separate is what lets the same shader follow a moving camera without rebuilding the pipeline.
+The same vertex and index buffers are used for every draw. The **model matrix** changes how those vertices are positioned on screen, not the data stored in the buffers. **Update the uniform buffer to change the matrices. Bind a different descriptor set to select a different frame slot's buffer.**
