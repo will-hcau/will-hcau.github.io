@@ -68,7 +68,7 @@ export const ARCHIVE_THEMES: readonly { name: string; tags?: readonly string[]; 
   { name: "Software Engineering", categories: ["Software Engineering"] },
   { name: "Vulkan", categories: ["Vulkan"] },
 ];
-export const SITE_SERIES: readonly string[] = ['vulkan'];
+export const SITE_SERIES: readonly string[] = [];
 export const ALLOWED_TAGS = {
   tech: [],
   topic: ["3d", "abi", "ai", "anisotropic-filtering", "backward-compatibility", "c++", "c-language", "clang", "command-buffers", "coordinate-spaces", "cpp", "depth-buffer", "depth-testing", "descriptors", "double-q-learning", "dynamic-rendering", "filtering", "flappy-bird", "gcc", "glfw", "glibc", "gpu", "graphics", "hello", "image-views", "images", "index-buffer", "introduction", "learning-notes", "linux", "machine-learning", "memory", "msvc", "reinforcement-learning", "rendering", "samplers", "shaders", "shared-libraries", "slang", "spir-v", "sqlite", "staging-buffer", "swapchain", "synchronization", "textures", "uniform-buffers", "validation", "vertex-buffer", "vertex-input", "vulkan", "window", "windows"],
