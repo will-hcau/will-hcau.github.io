@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="650" viewBox="0 0 880 650" role="img" aria-labelledby="title desc">
+  <title id="title">A depth test at one screen position</title>
+  <desc id="desc">A viewing ray through screen position P reaches the front cube and continues to the rear cube. With a clear depth of 1, the front cube's depth 0.32 passes and is stored. The rear cube's depth 0.74 fails the less-than comparison, leaving the front color visible. A side view below shows the camera looking through point P on the screen plane toward both cubes.</desc>
+  <rect width="880" height="650" rx="20" fill="#122035"/>
+  <defs>
+    <clipPath id="front-silhouette">
+      <polygon points="97,242 157,207 284,241 284,350 224,385 97,351"/>
+    </clipPath>
+  </defs>
+  <g font-family="system-ui, sans-serif">
+    <text x="30" y="43" font-size="28" font-weight="700" fill="#f1f6ff">One screen position, two surfaces</text>
+    <text x="30" y="72" font-size="17" fill="#b9c9df">Scene schematic · illustrative depth values after projection</text>
+    <rect x="24" y="92" width="430" height="332" rx="14" fill="#1b304b"/>
+    <rect x="470" y="92" width="386" height="332" rx="14" fill="#1b304b"/>
+    <g stroke="#122035" stroke-width="2" stroke-linejoin="round">
+      <!-- Rear cube, drawn first for the illustration -->
+      <g transform="translate(-39 18)">
+        <polygon points="229,182 289,147 416,181 356,216" fill="#ffd08a"/>
+        <polygon points="229,182 356,216 356,325 229,291" fill="#e69a42"/>
+        <polygon points="356,216 416,181 416,290 356,325" fill="#b76c2b"/>
+      </g>
+      <!-- Front cube occludes part of the rear cube -->
+      <g transform="translate(20 0)">
+        <polygon points="77,242 137,207 264,241 204,276" fill="#99eee0"/>
+        <polygon points="77,242 204,276 204,385 77,351" fill="#43b6ad"/>
+        <polygon points="204,276 264,241 264,350 204,385" fill="#237d83"/>
+      </g>
+    </g>
+    <!-- The dashed outline shows the rear face hidden by the front cube. -->
+    <polygon points="190,200 317,234 317,343 190,309" fill="none" stroke="#ffd08a" stroke-width="2" stroke-dasharray="5 4" clip-path="url(#front-silhouette)"/>
+    <path d="M62 302l35-6" fill="none" stroke="#b9dcff" stroke-width="2.5"/>
+    <path d="M97 296l148-23" fill="none" stroke="#b9dcff" stroke-width="2" stroke-dasharray="5 4"/>
+    <circle cx="97" cy="296" r="4" fill="#99eee0" stroke="#122035" stroke-width="1.5"/>
+    <circle cx="245" cy="273" r="4" fill="#ffd08a" stroke="#122035" stroke-width="1.5"/>
+    <circle cx="62" cy="302" r="8" fill="#122035" stroke="#fff" stroke-width="2.5"/>
+    <text x="55" y="285" fill="#fff" font-size="17" font-weight="700">P</text>
+    <circle cx="45" cy="407" r="7" fill="#43b6ad"/>
+    <text x="58" y="413" font-size="15" fill="#b9c9df">Front</text>
+    <circle cx="130" cy="407" r="7" fill="#e69a42"/>
+    <text x="143" y="413" font-size="15" fill="#b9c9df">Rear</text>
+    <path d="M202 407h23" stroke="#ffd08a" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="233" y="413" font-size="15" fill="#b9c9df">Hidden rear face</text>
+    <text x="492" y="126" font-size="21" font-weight="700" fill="#f1f6ff">Depth test at P</text>
+    <rect x="492" y="143" width="342" height="68" rx="9" fill="#253b56"/>
+    <text x="508" y="167" font-size="16" fill="#b9c9df">Clear the depth buffer</text>
+    <text x="508" y="195" font-size="21" font-weight="700" fill="#f1f6ff">Stored depth = 1.00</text>
+    <rect x="492" y="222" width="342" height="78" rx="9" fill="#204744"/>
+    <text x="508" y="248" font-size="17" font-weight="700" fill="#99eee0">Front · 0.32 &lt; 1.00</text>
+    <text x="508" y="277" font-size="16" fill="#d4fff5">Pass → store 0.32 and front color</text>
+    <rect x="492" y="311" width="342" height="87" rx="9" fill="#493526"/>
+    <text x="508" y="338" font-size="17" font-weight="700" fill="#ffd08a">Rear · 0.74 &lt; 0.32</text>
+    <text x="508" y="368" font-size="16" fill="#ffe5be">Fail → keep the front color</text>
+    <rect x="24" y="440" width="832" height="186" rx="14" fill="#1b304b"/>
+    <text x="44" y="472" font-size="21" font-weight="700" fill="#f1f6ff">Side view · camera looking through P</text>
+
+    <!-- Camera and its lens face the screen plane. -->
+    <rect x="56" y="530" width="50" height="40" rx="6" fill="#7392b3" stroke="#b9c9df" stroke-width="2"/>
+    <path d="M106 537l23-12v50l-23-12z" fill="#52718f" stroke="#b9c9df" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M129 550h297" stroke="#d4fff5" stroke-width="2.5"/>
+    <path d="M355 545l10 5-10 5z" fill="#d4fff5"/>
+    <text x="303" y="537" font-size="15" fill="#d4fff5">Viewing ray</text>
+
+    <circle cx="256" cy="550" r="7" fill="#122035" stroke="#91c8ff" stroke-width="2.5"/>
+    <text x="268" y="571" font-size="16" font-weight="700" fill="#b9dcff">P</text>
+
+    <g stroke="#122035" stroke-width="2" stroke-linejoin="round">
+      <polygon points="426,520 444,508 504,508 486,520" fill="#99eee0"/>
+      <polygon points="426,520 486,520 486,580 426,580" fill="#43b6ad"/>
+      <polygon points="486,520 504,508 504,568 486,580" fill="#237d83"/>
+      <polygon points="654,520 672,508 732,508 714,520" fill="#ffd08a"/>
+      <polygon points="654,520 714,520 714,580 654,580" fill="#e69a42"/>
+      <polygon points="714,520 732,508 732,568 714,580" fill="#b76c2b"/>
+    </g>
+    <path d="M426 550h228" stroke="#ffd08a" stroke-width="2" stroke-dasharray="5 5" opacity=".85"/>
+    <circle cx="426" cy="550" r="5" fill="#d4fff5" stroke="#122035" stroke-width="1.5"/>
+    <circle cx="654" cy="550" r="5" fill="#ffd08a" stroke="#122035" stroke-width="1.5"/>
+    <text x="537" y="537" font-size="15" fill="#ffd08a">Occluded</text>
+
+    <g font-size="16" font-weight="600" text-anchor="middle">
+      <text x="93" y="614" fill="#b9c9df">Camera</text>
+      <text x="256" y="614" fill="#b9dcff">Screen position</text>
+      <text x="465" y="614" fill="#99eee0">Front cube</text>
+      <text x="693" y="614" fill="#ffd08a">Rear cube</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440" role="img" aria-labelledby="title desc">
+  <title id="title">Depth tests across fragments in one rendering instance</title>
+  <desc id="desc">A timeline shows four fragments moving through early tests, shading and late tests at overlapping times. One fragment is rejected early and another is tested late.</desc>
+  <rect width="880" height="440" rx="20" fill="#122035"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="30" y="43" fill="#f1f6ff" font-size="28" font-weight="700">Depth tests across many fragments</text>
+    <text x="30" y="72" fill="#b9c9df" font-size="17">An illustrative timeline for one rendering instance</text>
+
+    <rect x="24" y="92" width="832" height="330" rx="14" fill="#1b304b"/>
+    <text x="44" y="122" fill="#f1f6ff" font-size="21" font-weight="700">One rendering instance</text>
+    <text x="832" y="135" text-anchor="end" fill="#b9c9df" font-size="15">Time</text>
+    <path d="M157 148h665m-7-5 7 5-7 5" fill="none" stroke="#b9c9df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#40536d" stroke-width="1" stroke-dasharray="3 5">
+      <path d="M157 159v221M323 159v221M489 159v221M655 159v221M821 159v221"/>
+      <path d="M44 218h778M44 271h778M44 324h778M44 377h778"/>
+    </g>
+    <g fill="#f1f6ff" font-size="16" font-weight="700">
+      <text x="44" y="196">Fragment A</text>
+      <text x="44" y="249">Fragment B</text>
+      <text x="44" y="302">Fragment C</text>
+      <text x="44" y="355">Fragment D</text>
+    </g>
+
+    <!-- Early and late tests share the same color used in the mask comparison. -->
+    <g fill="#204744" stroke="#43b6ad" stroke-width="1.5">
+      <rect x="158" y="169" width="98" height="36" rx="7"/>
+      <rect x="244" y="222" width="98" height="36" rx="7"/>
+      <rect x="392" y="169" width="98" height="36" rx="7"/>
+      <rect x="467" y="275" width="98" height="36" rx="7"/>
+      <rect x="423" y="328" width="98" height="36" rx="7"/>
+      <rect x="664" y="328" width="98" height="36" rx="7"/>
+    </g>
+    <g fill="#253b56" stroke="#526782" stroke-width="1.5">
+      <rect x="264" y="169" width="120" height="36" rx="7"/>
+      <rect x="339" y="275" width="120" height="36" rx="7"/>
+      <rect x="529" y="328" width="127" height="36" rx="7"/>
+    </g>
+    <g font-size="15" font-weight="700" text-anchor="middle">
+      <g fill="#d4fff5">
+        <text x="207" y="192">Early test</text>
+        <text x="293" y="245">Early test</text>
+        <text x="441" y="192">Late test</text>
+        <text x="516" y="298">Late test</text>
+        <text x="472" y="351">Early test</text>
+        <text x="713" y="351">Late test</text>
+      </g>
+      <g fill="#f1f6ff">
+        <text x="324" y="192">Shader</text>
+        <text x="399" y="298">Shader</text>
+        <text x="592.5" y="351">Shader</text>
+      </g>
+    </g>
+    <path d="M350 240h12m-5-5 5 5-5 5" fill="none" stroke="#ffd08a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="370" y="245" fill="#ffd08a" font-size="15">Rejected early</text>
+    <text x="44" y="405" fill="#b9c9df" font-size="15">Each row follows one fragment. Work can overlap, and a test can run early, late, or both.</text>
+
+  </g>
+</svg>
