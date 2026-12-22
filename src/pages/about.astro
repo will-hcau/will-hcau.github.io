@@ -1,0 +1,116 @@
+---
+/**
+ * About page: author header (AUTHOR in config/site.ts), your text (src/content/about.md),
+ * then sections generated from your posts and settings: topics and the site colophon.
+ */
+import Layout from '../layouts/Layout.astro';
+import NavRail from '../components/rail/NavRail.astro';
+import HomeRightRail from '../components/rail/HomeRightRail.astro';
+import Icon from '../components/ui/Icon.astro';
+import Chip from '../components/ui/Chip.astro';
+import SectionLabel from '../components/ui/SectionLabel.astro';
+import '../styles/article-prose.css';
+import { Content } from '../content/about.md';
+import { AUTHOR, FOOTER } from '../config/site';
+import { UI } from '../config/ui';
+import { getCategoryCounts, getSortedPosts, getYearCounts } from '../lib/posts';
+
+const links = (
+  [
+    { href: AUTHOR.links.github, label: 'GitHub', icon: 'github', external: true },
+    { href: AUTHOR.links.x, label: 'X', icon: 'x', external: true },
+    { href: AUTHOR.links.email, label: 'Email', icon: 'mail', external: false },
+    { href: AUTHOR.links.rss, label: 'RSS', icon: 'rss', external: false },
+  ] as const
+).filter((l) => l.href);
+
+const [categories, posts, years] = await Promise.all([getCategoryCounts(), getSortedPosts(), getYearCounts()]);
+const firstYear = years.length ? Math.min(...years.map((y) => y.year)) : undefined;
+const linkClass = 'text-accent hover:underline';
+---
+
+<Layout variant="list" current="about" title={UI.about.title}>
+  <NavRail slot="left" />
+  <article class="px-4 pb-14 lg:px-12">
+    <div class="mx-auto max-w-measure">
+      <header class="pt-6 lg:pt-12">
+        <div class="flex items-center gap-5">
+          <img
+            src={AUTHOR.avatar}
+            alt={UI.author.avatarAlt(AUTHOR.name)}
+            width="88"
+            height="88"
+            class="h-20 w-20 shrink-0 rounded-full object-cover lg:h-[88px] lg:w-[88px]"
+          />
+          <div class="min-w-0">
+            <h1 class="m-0 text-3xl font-bold leading-tight tracking-tight text-fg">{AUTHOR.name}</h1>
+            <p class="m-0 mt-1 text-base text-fg-muted">{AUTHOR.role}</p>
+          </div>
+        </div>
+        <ul class="m-0 mt-5 flex list-none flex-wrap gap-2 p-0">
+          {
+            links.map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  class="inline-flex h-9 items-center gap-2 rounded-full bg-bg-muted px-3.5 text-sm text-fg transition-colors duration-fast hover:text-accent"
+                  {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}
+                >
+                  <Icon name={l.icon} size={15} />
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </header>
+    </div>
+
+    <div class="article-prose" data-unnumbered>
+      <Content />
+    </div>
+
+    <div class="mx-auto max-w-measure">
+      {
+        categories.length > 0 && (
+          <section class="mt-10 border-t border-line-muted pt-8">
+            <SectionLabel as="h2" text={UI.about.topics}>
+              {firstYear && (
+                <span slot="after" class="text-xs tabular-nums text-fg-muted">
+                  {UI.about.stats(posts.length, firstYear)}
+                </span>
+              )}
+            </SectionLabel>
+            <div class="flex flex-wrap gap-2">
+              {categories.map((c) => <Chip href={c.href} label={c.name} count={c.count} />)}
+            </div>
+          </section>
+        )
+      }
+
+      <section class="mt-10 border-t border-line-muted pt-8">
+        <SectionLabel as="h2" text={UI.about.colophon} />
+        <ul class="m-0 list-none space-y-2 p-0 text-sm leading-relaxed text-fg-body">
+          <li>
+            {UI.about.builtWith}{' '}
+            <a href="https://astro.build" target="_blank" rel="noopener" class={linkClass}>Astro</a> &amp;{' '}
+            <a href="https://github.com/AndyWang505/astro-theme-chapter" target="_blank" rel="noopener" class={linkClass}>Chapter</a>.
+          </li>
+          {
+            FOOTER.license && (
+              <li>
+                {UI.about.license}{' '}
+                <a href={FOOTER.license.url} target="_blank" rel="noopener license" class={linkClass}>{FOOTER.license.name}</a>.
+              </li>
+            )
+          }
+          <li>
+            {UI.about.feed}{' '}
+            <a href={AUTHOR.links.rss} class={linkClass}>{UI.about.feedLink}</a>.
+          </li>
+        </ul>
+      </section>
+    </div>
+  </article>
+  <HomeRightRail slot="right" />
+</Layout>

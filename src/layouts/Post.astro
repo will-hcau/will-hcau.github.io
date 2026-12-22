@@ -1,0 +1,45 @@
+---
+/**
+ * Article page: left nav rail (from 1440px), article (720px measure) and chapter TOC.
+ */
+import { render, type CollectionEntry } from 'astro:content';
+import Layout from './Layout.astro';
+import { UI } from '../config/ui';
+import NavRail from '../components/rail/NavRail.astro';
+import PostHeader from '../components/post/PostHeader.astro';
+import SeriesNav from '../components/post/SeriesNav.astro';
+import PostCover from '../components/post/PostCover.astro';
+import PostBody from '../components/post/PostBody.astro';
+import PostFooter from '../components/post/PostFooter.astro';
+import ChapterToc from '../components/post/ChapterToc.astro';
+import { getPrevNext, getRelatedPosts, getSeriesOf } from '../lib/posts';
+import { toPost } from '../lib/posts-core';
+import { buildChapters } from '../lib/toc';
+
+interface Props {
+  entry: CollectionEntry<'blog'>;
+}
+
+const { entry } = Astro.props;
+const post = toPost(entry);
+const { headings } = await render(entry);
+const chapters = buildChapters(headings);
+const [{ prev, next }, related, series] = await Promise.all([
+  getPrevNext(entry.id),
+  getRelatedPosts(entry.id, 3),
+  getSeriesOf(post),
+]);
+---
+
+<Layout variant="post" current="posts" title={post.title} description={post.description} image={post.cover}
+  article={{ headline: post.title, publishedTime: post.pubDate, modifiedTime: post.updatedDate, tags: post.tags }}>
+  <NavRail slot="left" variant="compact" currentCategory={post.category} currentTags={post.tags} />
+  <article class="px-4 lg:px-12">
+    <PostHeader post={post} chapterCount={chapters.length} />
+    <PostCover src={post.cover} alt={entry.data.heroAlt ?? UI.post.coverAlt(post.title)} />
+    <PostBody><slot /></PostBody>
+    <SeriesNav series={series} current={post} />
+    <PostFooter prev={prev} next={next} related={related} />
+  </article>
+  {chapters.length >= 2 && <ChapterToc slot="right" headings={headings} />}
+</Layout>

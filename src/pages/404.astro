@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NavRail from '../components/rail/NavRail.astro';
+---
+
+<Layout variant="list" title="Page not found">
+  <NavRail slot="left" />
+  <article class="px-4 pb-14 lg:px-12">
+    <div class="mx-auto max-w-measure pt-12 lg:pt-24">
+      <p class="m-0 font-mono text-sm text-accent">404</p>
+      <h1 class="m-0 mt-2 text-3xl font-bold leading-tight tracking-tight text-fg">Page not found</h1>
+      <p class="m-0 mt-4 text-prose leading-relaxed text-fg-body">
+        The page you are looking for does not exist or has moved.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-2">
+        <a href="/" class="inline-flex h-9 items-center rounded-full bg-bg-muted px-4 text-sm text-fg hover:text-accent">
+          Back to home
+        </a>
+        <a href="/archive/" class="inline-flex h-9 items-center rounded-full bg-bg-muted px-4 text-sm text-fg hover:text-accent">
+          Browse the archive
+        </a>
+      </div>
+    </div>
+  </article>
+</Layout>
