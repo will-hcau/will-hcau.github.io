@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-labelledby="title desc">
+  <title id="title">Looking up a shared vertex</title>
+  <desc id="desc">The position and UV key (0, 0) goes through a hash lookup in the uniqueVertices map. The matching entry stores vertex index 0, which can be reused.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L7 3 L0 6 Z" fill="#52647a"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, sans-serif; fill: #233146; }
+      .head { font-size: 20px; font-weight: 700; }
+      .label { font-size: 16px; font-weight: 600; }
+      .note { font-size: 16px; fill: #43536a; }
+      .code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 18px; }
+    </style>
+  </defs>
+  <rect width="720" height="300" rx="16" fill="#f4f7fb"/>
+  <text class="head" x="22" y="34">Looking up a shared vertex</text>
+
+  <text class="label" x="22" y="79">Vertex key</text>
+  <rect x="22" y="105" width="140" height="64" rx="9" fill="#e0f5e9" stroke="#278458" stroke-width="2"/>
+  <text class="code" x="92" y="144" text-anchor="middle">(0, 0)</text>
+  <text class="note" x="92" y="190" text-anchor="middle">position, UV</text>
+
+  <path d="M166 137 H203" fill="none" stroke="#52647a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="210" y="105" width="151" height="64" rx="9" fill="#e8edff" stroke="#6676b8" stroke-width="2"/>
+  <text class="label" x="285.5" y="131" text-anchor="middle">Hash and</text>
+  <text class="label" x="285.5" y="152" text-anchor="middle">lookup</text>
+  <path d="M365 137 H402" fill="none" stroke="#52647a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text class="label" x="412" y="65">Hash map · uniqueVertices</text>
+  <rect x="410" y="76" width="288" height="142" rx="8" fill="#fff" stroke="#9aa9bc" stroke-width="1.5"/>
+  <path d="M411 110 H697 V143 H411 Z" fill="#e0f5e9"/>
+  <path d="M410 110 H698 M410 143 H698 M410 180 H698 M578 76 V218" stroke="#b5c2d1" stroke-width="1.5"/>
+  <text class="label" x="426" y="99">Key</text>
+  <text class="label" x="592" y="99">Index</text>
+  <g class="code">
+    <text x="426" y="133" fill="#16623e">(0, 0)</text><text x="607" y="133">0</text>
+    <text x="426" y="169">(1, 1)</text><text x="607" y="169">1</text>
+    <text x="426" y="205">(2, 2)</text><text x="607" y="205">2</text>
+  </g>
+
+  <rect x="22" y="244" width="676" height="38" rx="8" fill="#e0f5e9"/>
+  <text class="label" x="360" y="269" text-anchor="middle" fill="#16623e">Key found → reuse vertex index 0</text>
+</svg>

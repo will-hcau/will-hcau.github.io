@@ -8,12 +8,17 @@ interface Props {
 }
 
 const { src, alt } = Astro.props;
+const isAnimated = src?.split(/[?#]/, 1)[0].toLowerCase().endsWith('.gif');
 ---
 
 {
   src && (
     <figure class="mx-auto mb-0 mt-8 max-w-wide overflow-hidden rounded-lg bg-bg-subtle">
-      <Image src={src} alt={alt} width={1920} height={1080} format="webp" quality={85} loading="eager" fetchpriority="high" class="aspect-video w-full object-cover" />
+      {isAnimated ? (
+        <img src={src} alt={alt} loading="eager" fetchpriority="high" class="block h-auto w-full" />
+      ) : (
+        <Image src={src} alt={alt} width={1920} height={1080} format="webp" quality={85} loading="eager" fetchpriority="high" class="aspect-video w-full object-cover" />
+      )}
     </figure>
   )
 }
